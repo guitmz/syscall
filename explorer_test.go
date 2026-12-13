@@ -264,8 +264,8 @@ func TestHelpModalUsesTerminalBackgroundAndMasksContent(t *testing.T) {
 	if strings.Contains(output, "\x1b[48;5;235m") {
 		t.Fatal("modal forces a background color")
 	}
-	lines := strings.Split(ansi.Strip(output), "\n")
-	for _, line := range lines {
+	lines := strings.SplitSeq(ansi.Strip(output), "\n")
+	for line := range lines {
 		if strings.Contains(line, "│") {
 			left := strings.Index(line, "│")
 			right := strings.LastIndex(line, "│")
@@ -346,7 +346,7 @@ func TestThemeAndSearchSuggestions(t *testing.T) {
 		for _, size := range []struct{ w, h int }{{40, 10}, {80, 24}, {120, 30}} {
 			m.width, m.height = size.w, size.h
 			view := m.View().Content
-			for _, line := range strings.Split(view, "\n") {
+			for line := range strings.SplitSeq(view, "\n") {
 				if lipgloss.Width(line) > size.w {
 					t.Fatalf("%s %dx%d: overflow", theme, size.w, size.h)
 				}

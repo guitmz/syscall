@@ -59,7 +59,7 @@ func TestNarrowTableWraps(t *testing.T) {
 		if !strings.Contains(out.String(), tc.want) {
 			t.Fatalf("missing %q in %s", tc.want, out.String())
 		}
-		for _, line := range strings.Split(out.String(), "\n") {
+		for line := range strings.SplitSeq(out.String(), "\n") {
 			if lipgloss.Width(line) > tc.width {
 				t.Fatalf("line too wide: %q", line)
 			}

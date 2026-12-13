@@ -163,7 +163,7 @@ func TestTwoArchitectureComparisonAndExplorerFilters(t *testing.T) {
 	m.palette = true
 	m.paletteQuery = ""
 	view := m.View().Content
-	for _, line := range strings.Split(view, "\n") {
+	for line := range strings.SplitSeq(view, "\n") {
 		if lipgloss.Width(line) > m.width {
 			t.Fatalf("palette overflow: %q", line)
 		}
