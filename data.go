@@ -366,7 +366,7 @@ func lookup(query, arches, kernel string) (rows []syscall, hidden int, err error
 // for the common default, or the named arches without blanks or repeats.
 func archList(spec string) ([]string, error) {
 	want := []string{}
-	for _, a := range strings.Split(spec, ",") {
+	for a := range strings.SplitSeq(spec, ",") {
 		if a = canonicalArch(a); a != "" && !slices.Contains(want, a) {
 			want = append(want, a)
 		}

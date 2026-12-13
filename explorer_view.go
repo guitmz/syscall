@@ -231,7 +231,7 @@ func (m explorer) View() tea.View {
 		return ""
 	}
 	var body strings.Builder
-	for i := 0; i < bodyHeight; i++ {
+	for i := range bodyHeight {
 		body.WriteString(fit(cell(left, i, ""), listWidth))
 		if !compact {
 			body.WriteString(sep + fit(cell(right, i, "  "), detailWidth))
@@ -256,7 +256,7 @@ func (m explorer) View() tea.View {
 		d := m.currentDetail(w - 2)
 		visible, offset := window(d, m.detailOffset, bodyHeight)
 		body.Reset()
-		for i := 0; i < bodyHeight; i++ {
+		for i := range bodyHeight {
 			body.WriteString(fit(cell(visible, i, "  "), w) + "\n")
 		}
 		heading = tuiMuted.Render(fmt.Sprintf("  DETAILS  %s  ↑%d ↓%d", pos, offset, max(0, len(d)-offset-bodyHeight)))
@@ -306,7 +306,7 @@ func (m explorer) currentDetail(width int) []string {
 			return []string{err.Error()}
 		}
 		lines := []string{tuiSection.Render("ASSEMBLY SNIPPET"), "", tuiMuted.Render("Y copies plain text"), ""}
-		for _, line := range strings.Split(strings.TrimSuffix(code, "\n"), "\n") {
+		for line := range strings.SplitSeq(strings.TrimSuffix(code, "\n"), "\n") {
 			style := tuiAccent
 			if strings.HasPrefix(line, ";") || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") {
 				style = tuiMuted
