@@ -1,4 +1,4 @@
 {
-  "source_url": "file:///Users/guitmz/Personal/api-syscall-sh/dataset/syscalls.json",
-  "dataset_sha256": "dc8ca35a5481ba3a018db0dac0c635f1df10e9fddcab2facce8156d5c981643d"
+  "source_url": "https://api.syscall.sh/v2/dataset/syscalls.json",
+  "dataset_sha256": "dbc39ebcd9d0034edfe0f30d064f1423458faad699628e189ec8b7c9356da69c"
 }
